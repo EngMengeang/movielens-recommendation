@@ -19,10 +19,11 @@ Comparing the movies people liked works clearly best. Summarising each user as 1
 
 | File | Task |
 |---|---|
-| [`01_eda.ipynb`](01_eda.ipynb) | Explore the data and what it means for the models |
-| [`02_clustering.ipynb`](02_clustering.ipynb) | Build genre profiles, choose k and describe the clusters |
-| [`03_recommendations.ipynb`](03_recommendations.ipynb) | Compare the movies each method recommends to one user |
-| [`04_evaluation.ipynb`](04_evaluation.ipynb) | Measure all methods on 10 splits |
+| [`01_preprocessing.ipynb`](01_preprocessing.ipynb) | Clean, split and turn the data into model inputs |
+| [`02_eda.ipynb`](02_eda.ipynb) | Explore the data and what it means for the models |
+| [`03_clustering.ipynb`](03_clustering.ipynb) | Choose k and describe the clusters |
+| [`04_recommendations.ipynb`](04_recommendations.ipynb) | Compare the movies each method recommends to one user |
+| [`05_evaluation.ipynb`](05_evaluation.ipynb) | Measure all methods on 10 splits |
 | [`recsys.py`](recsys.py) | Shared code: data, split, profiles, recommenders and metrics |
 
 ## Run it

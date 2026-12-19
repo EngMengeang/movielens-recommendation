@@ -48,17 +48,21 @@ def genre_averages(ratings, movies):
     return ratings.merge(genre_rows(movies), on='movieId').groupby(['userId', 'genre']).rating.mean().unstack()
 
 
+def centred_profiles(train, movies):
+    """Genre averages relative to each user's own average (0 for a genre they never rated)."""
+    user_mean = train.groupby('userId').rating.mean()
+    filled = genre_averages(train, movies).apply(lambda column: column.fillna(user_mean))
+    return filled.sub(user_mean, axis=0)  # remove how generous each user is
+
+
 def prepare(train, movies):
     """Everything the recommenders need, built from training ratings only."""
-    user_mean = train.groupby('userId').rating.mean()
-    profiles = genre_averages(train, movies)
-    profiles = profiles.apply(lambda column: column.fillna(user_mean))
-    profiles = profiles.sub(user_mean, axis=0)  # remove how generous each user is
+    profiles = centred_profiles(train, movies)
     ratings = train.pivot(index='userId', columns='movieId', values='rating').reindex(profiles.index)
     return SimpleNamespace(
         users=profiles.index,
         movie_ids=ratings.columns.to_numpy(),
-        user_mean=user_mean,
+        user_mean=train.groupby('userId').rating.mean(),
         profiles=profiles,
         X=StandardScaler().fit_transform(profiles),
         liked=(ratings >= 4).to_numpy().astype(float),
