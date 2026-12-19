@@ -1,29 +1,42 @@
-# MovieLens movie recommendations with user clustering
+# MovieLens movie recommendations
 
-K-means groups users by which genres they rate above or below their own average. Each user is then recommended movies that people in their group liked.
-
-Everything is in [`Recommendation_System.ipynb`](Recommendation_System.ipynb): data exploration (EDA), clustering, recommendations and evaluation.
+Which works better for recommending movies: grouping users by the genres they rate highly, or comparing the movies they liked?
 
 ## Results
 
-Precision@10 and Recall@10, averaged over 10 random train/test splits. A hidden movie counts as relevant if the user rated it 4 or higher.
+Averaged over 10 random train/test splits (80% training, 20% hidden). A hidden movie counts as relevant if the user rated it 4 or higher.
 
-| Method | Precision@10 | Recall@10 |
-|---|---|---|
-| Cosine similarity, 50 nearest users | 0.131 | 0.111 |
-| K-means clusters | 0.124 | 0.099 |
-| Most popular movies (baseline) | 0.124 | 0.100 |
+| Method | Precision@10 | Recall@10 | NDCG@10 | Different movies recommended |
+|---|---|---|---|---|
+| Similar users by liked movies | 0.199 | 0.192 | 0.274 | 195 |
+| Similar users by genre profile | 0.131 | 0.111 | 0.173 | 152 |
+| K-means genre clusters | 0.124 | 0.099 | 0.162 | 64 |
+| Most popular movies (baseline) | 0.124 | 0.100 | 0.163 | 51 |
 
-K-means performs about the same as recommending popular movies. The clusters overlap heavily (Silhouette Score 0.090 on the main split).
+Comparing the movies people liked works clearly best. Summarising each user as 19 genre averages loses most of that detail, and K-means on those averages does no better than recommending popular movies. The clusters overlap heavily (Silhouette Score 0.090).
+
+## Notebooks
+
+| File | Task |
+|---|---|
+| [`01_eda.ipynb`](01_eda.ipynb) | Explore the data and what it means for the models |
+| [`02_clustering.ipynb`](02_clustering.ipynb) | Build genre profiles, choose k and describe the clusters |
+| [`03_recommendations.ipynb`](03_recommendations.ipynb) | Compare the movies each method recommends to one user |
+| [`04_evaluation.ipynb`](04_evaluation.ipynb) | Measure all methods on 10 splits |
+| [`recsys.py`](recsys.py) | Shared code: data, split, profiles, recommenders and metrics |
 
 ## Run it
 
+Needs Python 3.12 or newer and `curl`.
+
 ```bash
 pip install -r requirements.txt
-jupyter notebook Recommendation_System.ipynb
+jupyter notebook
 ```
 
-The first cell downloads the data, so no dataset is stored in this repository.
+Each notebook runs on its own. The data is downloaded on the first run, so no dataset is stored in this repository.
+
+`ml-latest-small` is a development dataset that GroupLens may change, so a later download could give slightly different numbers.
 
 ## Credits
 
